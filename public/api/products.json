@@ -1,0 +1,102 @@
+[
+  {
+    "id": 1,
+    "name": "Apple iPhone 18 Pro Max",
+    "description": "Modern smartphone with a powerful camera and fast processor.",
+    "fullDescription": "A modern smartphone designed for communication, photography and entertainment.",
+    "price": 959990,
+    "category": "Smartphones",
+    "image": "/images/айфон 18 про макс.webp",
+    "additionalInfo": "256 GB storage, 8 GB RAM, high-resolution camera, 1 year warranty."
+  },
+  {
+    "id": 2,
+    "name": "HUAWEI MateBook X Pro",
+    "description": "Powerful laptop for study, work and entertainment.",
+    "fullDescription": "A powerful laptop suitable for studying, office work, programming and entertainment.",
+    "price": 1179900,
+    "category": "Laptops",
+    "image": "/images/HUAWEI MateBook X Pro.jpg",
+    "additionalInfo": "16 GB RAM, 512 GB SSD, 15.6-inch display, 1 year warranty."
+  },
+  {
+    "id": 3,
+    "name": "Beats Solo 4",
+    "description": "Wireless headphones with clear sound and comfortable design.",
+    "fullDescription": "Wireless headphones for music, movies and online meetings.",
+    "price": 99900,
+    "category": "Audio",
+    "image": "/images/beats studio.jpg",
+    "additionalInfo": "Bluetooth, noise cancellation, up to 30 hours battery life."
+  },
+  {
+    "id": 4,
+    "name": "Apple Watch Series 12",
+    "description": "Smart watch with fitness tracking and notifications.",
+    "fullDescription": "A smart watch that tracks daily activity and displays smartphone notifications.",
+    "price": 240990,
+    "category": "Wearables",
+    "image": "/images/Apple Watch Series 12.webp",
+    "additionalInfo": "Heart rate monitor, fitness tracking, Bluetooth, water resistant."
+  },
+  {
+    "id": 5,
+    "name": "HUAWEI MatePad 11.5\"S",
+    "description": "Lightweight tablet for studying, movies and everyday use.",
+    "fullDescription": "A lightweight tablet for studying, reading, watching videos and browsing the internet.",
+    "price": 307990,
+    "category": "Tablets",
+    "image": "/images/tablet.jpg",
+    "additionalInfo": "128 GB storage, 10.9-inch display, Wi-Fi connection."
+  },
+  {
+    "id": 6,
+    "name": "Nikon D850",
+    "description": "Digital camera for high-quality photos and videos.",
+    "fullDescription": "A digital camera suitable for travel, events and creative photography.",
+    "price": 859990,
+    "category": "Cameras",
+    "image": "/images/camera.jpg",
+    "additionalInfo": "High-resolution sensor, Full HD video, interchangeable lens support."
+  },
+  {
+    "id": 7,
+    "name": "POCO F9 Ultra",
+    "description": "Advanced smartphone with extra storage and improved performance.",
+    "fullDescription": "An upgraded smartphone designed for photography, gaming and everyday tasks.",
+    "price": 449990,
+    "category": "Smartphones",
+    "image": "/images/POCO F9 Ultra.jpg",
+    "additionalInfo": "512 GB storage, advanced camera, fast processor, 1 year warranty."
+  },
+  {
+    "id": 8,
+    "name": "ACER Nitro 5",
+    "description": "High-performance laptop for gaming and demanding applications.",
+    "fullDescription": "A powerful laptop designed for gaming, creative work and multitasking.",
+    "price": 625990,
+    "category": "Laptops",
+    "image": "/images/ACER Nitro 5.webp",
+    "additionalInfo": "16 GB RAM, 1 TB SSD, high-performance graphics, 1 year warranty."
+  },
+  {
+    "id": 9,
+    "name": "Beats Studio Pro",
+    "description": "Premium wireless headphones with immersive sound.",
+    "fullDescription": "Comfortable wireless headphones for music, video calls and travel.",
+    "price": 179990,
+    "category": "Audio",
+    "image": "/images/Beats Studio Pro.jpg",
+    "additionalInfo": "Bluetooth connection, noise cancellation, long battery life."
+  },
+  {
+    "id": 10,
+    "name": "Xiaomi Watch 2 Pro",
+    "description": "Smart watch with advanced activity tracking.",
+    "fullDescription": "A wearable device for monitoring workouts, daily activity and notifications.",
+    "price": 129990,
+    "category": "Wearables",
+    "image": "/images/Xiaomi Watch 2 Pro.png",
+    "additionalInfo": "Activity tracking, heart rate monitor, Bluetooth, water resistance."
+  }
+]

@@ -1,0 +1,277 @@
+
+.tracking-page {
+  max-width: 1100px;
+  margin: 50px auto;
+  padding: 20px;
+  color: #222;
+}
+
+.tracking-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.tracking-header h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.tracking-header p {
+  color: #777;
+}
+
+.tracking-search {
+  display: flex;
+  gap: 10px;
+  max-width: 650px;
+  margin: 0 auto 35px;
+}
+
+.tracking-search input {
+  flex: 1;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  min-width: 0;
+}
+
+.tracking-search button,
+.update-status-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 14px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.tracking-search button:hover,
+.update-status-btn:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.order-card {
+  background: white;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.order-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.order-label {
+  color: #888;
+  font-size: 13px;
+}
+
+.order-top h2 {
+  margin: 5px 0;
+}
+
+.order-status {
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.order-status.processing {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.order-status.shipped {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.order-status.delivered {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.order-details {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  padding: 20px 0;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+}
+
+.order-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.order-details span {
+  font-size: 13px;
+  color: #888;
+}
+
+.order-details strong {
+  font-size: 14px;
+}
+
+.timeline-section,
+.history-section {
+  margin-top: 30px;
+}
+
+.timeline-section h3,
+.history-section h3 {
+  margin-bottom: 22px;
+}
+
+.order-timeline {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+}
+
+.order-timeline::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 12%;
+  right: 12%;
+  height: 3px;
+  background: #ddd;
+}
+
+.timeline-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  z-index: 1;
+  color: #999;
+  font-size: 13px;
+  font-weight: 600;
+  flex: 1;
+}
+
+.timeline-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ddd;
+  color: #666;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+}
+
+.timeline-step.completed .timeline-circle {
+  background: #16a34a;
+  color: white;
+}
+
+.timeline-step.current .timeline-circle {
+  background: #2563eb;
+  color: white;
+  box-shadow: 0 0 0 5px #dbeafe;
+}
+
+.timeline-step.completed,
+.timeline-step.current {
+  color: #222;
+}
+
+.history-list {
+  border-left: 2px solid #e5e5e5;
+  margin-left: 8px;
+  padding-left: 22px;
+}
+
+.history-item {
+  position: relative;
+  margin-bottom: 22px;
+}
+
+.history-dot {
+  position: absolute;
+  left: -29px;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #2563eb;
+}
+
+.history-item strong {
+  font-size: 15px;
+}
+
+.history-item p {
+  color: #666;
+  font-size: 14px;
+  margin: 5px 0;
+}
+
+.history-item small {
+  color: #999;
+}
+
+.update-status-btn:disabled {
+  background: #16a34a;
+  cursor: not-allowed;
+}
+
+.no-orders {
+  text-align: center;
+  padding: 40px;
+  background: #f8f8f8;
+  border-radius: 10px;
+}
+
+.no-orders p {
+  color: #777;
+}
+
+@media (max-width: 700px) {
+  .order-details {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tracking-search {
+    flex-direction: column;
+  }
+
+  .tracking-search button {
+    width: 100%;
+  }
+
+  .order-card {
+    padding: 17px;
+  }
+
+  .timeline-step {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 400px) {
+  .tracking-page {
+    padding: 12px;
+  }
+
+  .tracking-header h1 {
+    font-size: 26px;
+  }
+
+  .order-top h2 {
+    font-size: 18px;
+  }
+}
