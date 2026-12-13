@@ -98,3 +98,52 @@ it("adds the chosen product to cart", async () => {
   await userEvent.click(screen.getByRole("button", { name: "Add to Cart" }));
   expect(add).toHaveBeenCalledWith(items[1]);
 });
+
+it("includes both price boundaries and resets an invalid range", async () => {
+  const user = userEvent.setup();
+  show(<Products products={items} />);
+  const min = screen.getByLabelText(/Цена от/);
+  const max = screen.getByLabelText(/Цена до/);
+  await user.type(min, String(items[0].price));
+  await user.type(max, String(items[0].price));
+  expect(screen.getByText(items[0].name)).toBeVisible();
+  expect(screen.queryByText(items[1].name)).toBeNull();
+  await user.clear(max);
+  await user.type(max, "1");
+  expect(screen.getByRole("alert")).toBeVisible();
+  await user.click(screen.getByText("Сбросить фильтры"));
+  expect(screen.getAllByRole("article")).toHaveLength(items.length);
+});
+
+it("keeps products when removal or clearing is cancelled", async () => {
+  const user = userEvent.setup();
+  const remove = vi.fn();
+  const clear = vi.fn();
+  vi.stubGlobal("confirm", vi.fn().mockReturnValue(false));
+  show(<Cart onRemove={remove} onClearCart={clear}/>, {cartItems:[{...items[0],quantity:1}]});
+  await user.click(screen.getByText("Remove"));
+  await user.click(screen.getByText("Clear Cart"));
+  expect(remove).not.toHaveBeenCalled();
+  expect(clear).not.toHaveBeenCalled();
+  window.confirm.mockReturnValue(true);
+  await user.click(screen.getByText("Remove"));
+  expect(remove).toHaveBeenCalledWith(items[0].id);
+});
+
+it("persists the discounted total after checkout", async () => {
+  const user = userEvent.setup();
+  const clear = vi.fn();
+  const {container} = show(<Cart onClearCart={clear}/>, {cartItems:[{...items[0],price:10000,quantity:2}]});
+  const promo = screen.getByLabelText("Promo code");
+  await user.type(promo,"wrong");
+  expect(screen.getByText(/Invalid code/)).toBeVisible();
+  await user.clear(promo);
+  await user.type(promo," tech10 ");
+  expect(screen.getByText(/10% off ·/)).toBeVisible();
+  for (const [name,value] of Object.entries({
+    fullName:"Demo User",email:"test@example.com",phone:"77712345678",address:"Demo street",city:"Almaty"
+  })) await user.type(container.querySelector('[name="'+name+'"]'),value);
+  await user.click(screen.getByText("Place Order"));
+  expect(JSON.parse(localStorage.getItem("techstore_orders"))[0].total).toBe(18000);
+  expect(clear).toHaveBeenCalledOnce();
+});
