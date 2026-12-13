@@ -22,6 +22,11 @@ function Products({ products = [], onAddToCart, onBuyNow }) {
     };
   }, [searchTerm]);
 
+  const [minPrice, setMinPrice] = useState("");
+  const [maxPrice, setMaxPrice] = useState("");
+  const invalidRange = Number(minPrice) < 0 || Number(maxPrice) < 0 ||
+    (maxPrice !== "" && Number(minPrice) > Number(maxPrice));
+
   const categories = [
     ...new Set(products.map((product) => product.category).filter(Boolean)),
   ];
@@ -33,7 +38,9 @@ function Products({ products = [], onAddToCart, onBuyNow }) {
       const matchesCategory =
         categoryFilter === "all" || product.category === categoryFilter;
 
-      return matchesName && matchesCategory;
+      const inRange = product.price >= Number(minPrice) &&
+        (maxPrice === "" || product.price <= Number(maxPrice));
+      return matchesName && matchesCategory && inRange && !invalidRange;
     });
 
     if (sortOption === "price-asc") {
@@ -51,9 +58,11 @@ function Products({ products = [], onAddToCart, onBuyNow }) {
     }
 
     return filteredProducts;
-  }, [products, categoryFilter, debouncedSearchTerm, sortOption]);
+  }, [products, categoryFilter, debouncedSearchTerm, sortOption, minPrice, maxPrice, invalidRange]);
 
   function resetFilters() {
+    setMinPrice("");
+    setMaxPrice("");
     setSearchTerm("");
     setDebouncedSearchTerm("");
     setCategoryFilter("all");
@@ -106,13 +115,25 @@ function Products({ products = [], onAddToCart, onBuyNow }) {
           </select>
         </div>
 
-        <p className="catalog-count">
+        <div className="price-tools">
+          <label>Цена от, ₸
+            <input type="number" min="0" value={minPrice} placeholder="0"
+              onChange={e => setMinPrice(e.target.value)} />
+          </label>
+          <label>Цена до, ₸
+            <input type="number" min="0" value={maxPrice} placeholder="Без лимита"
+              onChange={e => setMaxPrice(e.target.value)} />
+          </label>
+          <button className="button button-outline" onClick={resetFilters}>Сбросить фильтры</button>
+        </div>
+        {invalidRange && <p role="alert">Укажи неотрицательные цены от меньшей к большей.</p>}
+        <p className="catalog-count" role="status">
           Найдено товаров: {filteredProducts.length}{" "}
           {searchTerm.trim().toLowerCase() !== debouncedSearchTerm &&
             "· Поиск..."}
         </p>
 
-        {filteredProducts.length > 0 ? (
+        {invalidRange ? null : filteredProducts.length > 0 ? (
           <div className="products">
             {filteredProducts.map((product) => (
               <ProductCard

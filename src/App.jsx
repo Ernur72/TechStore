@@ -363,7 +363,7 @@ function SaleProducts({ onAddToCart, now }) {
       <div className="sale-heading">
         <div>
           <h2>🔥 Горячие скидки</h2>
-          <p>Успей купить товары до окончания акции!</p>
+          <p>Активных скидок: {sortedProducts.filter(p => p.saleEndsAt > now).length} из {sortedProducts.length}</p>
         </div>
 
         <label className="sale-sort">
@@ -424,11 +424,16 @@ function NotFound() {
 }
 
 function Favorites({ products, ...actions }) {
-  const { favorites } = useContext(Store);
+  const { favorites, clearFavorites } = useContext(Store);
   const selected = products.filter((p) => favorites.includes(p.id));
   return (
     <section className="products-section">
       <h1>Favorites</h1>
+      {favorites.length > 0 && (
+        <button className="button button-outline" onClick={() => {
+          if (window.confirm("Clear all favorites?")) clearFavorites();
+        }}>Clear favorites</button>
+      )}
       {selected.length ? (
         <div className="products">
           {selected.map((p) => (
@@ -588,6 +593,7 @@ function App() {
       value={{
         favorites,
         toggleFavorite,
+        clearFavorites: () => setFavorites([]),
         theme,
         setTheme,
         cartItems,

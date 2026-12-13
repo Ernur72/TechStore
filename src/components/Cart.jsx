@@ -1,3 +1,4 @@
+import { promoDiscount } from "../pricing";
 import { Store, createOrder, priceAt } from "../store";
 import { Link } from "react-router-dom";
 import { initialOrders, STORAGE_KEY } from "../orders";
@@ -68,10 +69,14 @@ function Cart({
   const [success, setSuccess] = useState(false);
   const [order, setOrder] = useState(null);
 
-  const cartTotal = cartItems.reduce((sum, item) => {
+  const [promo, setPromo] = useState("");
+  const subtotal = cartItems.reduce((sum, item) => {
     const quantity = Number(item.quantity) || 1;
     return sum + getPrice(item.price) * quantity;
   }, 0);
+
+  const discount = promoDiscount(subtotal, promo);
+  const cartTotal = subtotal - discount;
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -146,6 +151,12 @@ function Cart({
   function handleSubmit(event) {
     event.preventDefault();
 
+    const submittedAt = new Date().getTime();
+    if (rawItems.some(item => priceAt(item, submittedAt) !== priceAt(item, now))) {
+      setNow(submittedAt);
+      setCartError("A sale ended. Review the updated total and submit again.");
+      return;
+    }
     const nextErrors = validateForm();
 
     setCartError("");
@@ -184,6 +195,7 @@ function Cart({
       return;
     }
     setOrder({
+      discount,
       id: record.id,
       customer: {
         fullName: form.fullName,
@@ -198,6 +210,7 @@ function Cart({
       paymentMethod: form.paymentMethod,
     });
 
+    setPromo("");
     setSuccess(true);
     setForm({ ...emptyForm });
     setTouched({});
@@ -217,6 +230,8 @@ function Cart({
   }
 
   function handleClearCart() {
+    if (!window.confirm("Clear the entire cart?")) return;
+    setPromo("");
     if (onClearCart) {
       onClearCart();
     }
@@ -280,7 +295,11 @@ function Cart({
                         <button
                           className="checkout-remove-button"
                           type="button"
-                          onClick={() => onRemove && onRemove(item.id)}
+                          onClick={() => {
+                            if (!window.confirm("Remove " + getProductName(item) + "?")) return;
+                            if (cartItems.length === 1) setPromo("");
+                            onRemove?.(item.id);
+                          }}
                         >
                           Remove
                         </button>
@@ -572,6 +591,15 @@ function Cart({
                 )}
               </strong>
             </div>
+            <div className="checkout-summary-line">
+              <span>Subtotal</span><strong>{formatPrice(subtotal)}</strong>
+            </div>
+            <label className="promo-field">Promo code
+              <input disabled={!cartItems.length} value={promo} placeholder="TECH10"
+                onChange={e => setPromo(e.target.value)} />
+            </label>
+            <p role="status">{discount ? "10% off · −" + formatPrice(discount)
+              : promo.trim() ? "Invalid code. No discount applied." : "Try TECH10 for 10% off."}</p>
             <div className="checkout-summary-line checkout-summary-total">
               <span>Total</span>
               <strong>{formatPrice(cartTotal)}</strong>
@@ -634,6 +662,7 @@ function Cart({
             ))}
           </div>
 
+          {order.discount > 0 && <p>TECH10 · Saved {formatPrice(order.discount)}</p>}
           <div className="checkout-order-total">
             <span>Total order amount</span>
             <strong>{formatPrice(order.total)}</strong>
