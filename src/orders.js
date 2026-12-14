@@ -1,5 +1,15 @@
 export const STORAGE_KEY = "techstore_orders";
 
+// Read-only load: unlike useLocalStorage it never writes defaults back.
+export function loadOrders() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return Array.isArray(saved) ? saved : initialOrders;
+  } catch {
+    return initialOrders;
+  }
+}
+
 export const initialOrders = [
   {
     id: "TS-1001",

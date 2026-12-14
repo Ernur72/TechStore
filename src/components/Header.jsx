@@ -41,6 +41,13 @@ function Header({ currentUser, onNavigate, onLogout }) {
 
               <button
                 className="button button-outline header-button"
+                onClick={() => onNavigate("profile")}
+              >
+                Profile
+              </button>
+
+              <button
+                className="button button-outline header-button"
                 onClick={onLogout}
               >
                 Logout

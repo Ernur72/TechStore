@@ -185,7 +185,8 @@ function Cart({
       };
     });
 
-    const record = createOrder(orderItems, cartTotal);
+    // The owner is the logged-in account, not the (editable) form email.
+    const record = createOrder(orderItems, cartTotal, currentUser?.email);
     try {
       const previous =
         JSON.parse(localStorage.getItem(STORAGE_KEY)) ?? initialOrders;
