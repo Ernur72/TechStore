@@ -8,8 +8,12 @@ const REQUEST_TIMEOUT_MS = 15000;
 export default function CatalogData({ render, items, onLoaded }) {
   const [attempt, retry] = useState(0);
   const [result, setResult] = useState({});
+
   useEffect(() => {
-    if (items) return;
+    if (items) {
+      return;
+    }
+
     const controller = new AbortController();
     let timedOut = false;
     const timeoutId = setTimeout(() => {
@@ -21,9 +25,16 @@ export default function CatalogData({ render, items, onLoaded }) {
         const response = await fetch("/api/products.json", {
           signal: controller.signal,
         });
-        if (!response.ok) throw Error("HTTP " + response.status);
+
+        if (!response.ok) {
+          throw Error("HTTP " + response.status);
+        }
+
         const data = await response.json();
-        if (!Array.isArray(data)) throw Error("Invalid catalog");
+        if (!Array.isArray(data)) {
+          throw Error("Invalid catalog");
+        }
+
         if (!controller.signal.aborted) {
           setResult({ data });
           onLoaded?.(data);
@@ -41,8 +52,10 @@ export default function CatalogData({ render, items, onLoaded }) {
       controller.abort();
     };
   }, [attempt, items, onLoaded]);
+
   const products = items ?? result.data;
-  if (result.error)
+
+  if (result.error) {
     return (
       <section className="notice" role="alert">
         Catalog unavailable.{" "}
@@ -57,13 +70,19 @@ export default function CatalogData({ render, items, onLoaded }) {
         </button>
       </section>
     );
-  if (!products)
+  }
+
+  if (!products) {
     return (
       <div className="notice loader-wrap">
         <Loader label="Loading products…" />
       </div>
     );
-  if (!products.length)
+  }
+
+  if (!products.length) {
     return <p className="notice">No products available.</p>;
+  }
+
   return render(products);
 }
