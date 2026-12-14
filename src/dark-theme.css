@@ -376,7 +376,8 @@ html[data-theme="dark"] .notes-form textarea,
 html[data-theme="dark"] .auth-form input:not([type="checkbox"]),
 html[data-theme="dark"] .checkout-field input,
 html[data-theme="dark"] .checkout-field textarea,
-html[data-theme="dark"] .tracking-search input,
+html[data-theme="dark"] .tracking-filters input,
+html[data-theme="dark"] .status-filter select,
 html[data-theme="dark"] .price-tools input,
 html[data-theme="dark"] .promo-field input {
   background: var(--dk-surface-2);
@@ -406,7 +407,8 @@ html[data-theme="dark"] .notes-form textarea:focus,
 html[data-theme="dark"] .auth-form input:focus,
 html[data-theme="dark"] .checkout-field input:focus,
 html[data-theme="dark"] .checkout-field textarea:focus,
-html[data-theme="dark"] .tracking-search input:focus,
+html[data-theme="dark"] .tracking-filters input:focus,
+html[data-theme="dark"] .status-filter select:focus,
 html[data-theme="dark"] .price-tools input:focus,
 html[data-theme="dark"] .promo-field input:focus {
   border-color: var(--dk-focus);
@@ -804,13 +806,11 @@ html[data-theme="dark"] .product-details-close-action:hover {
 }
 
 /* ---------- Отслеживание заказа ---------- */
-html[data-theme="dark"] .tracking-search button,
 html[data-theme="dark"] .update-status-btn {
   background: var(--dk-accent-bg);
   color: #ffffff;
 }
 
-html[data-theme="dark"] .tracking-search button:hover,
 html[data-theme="dark"] .update-status-btn:hover:not(:disabled) {
   background: var(--dk-accent-bg-hover);
 }
@@ -850,6 +850,15 @@ html[data-theme="dark"] .order-status.shipped {
 html[data-theme="dark"] .order-status.delivered {
   background: #14452b;
   color: #9df0bd;
+}
+
+html[data-theme="dark"] .order-status.unknown {
+  background: var(--dk-surface-hover);
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .status-filter {
+  color: var(--dk-text-2);
 }
 
 html[data-theme="dark"] .order-timeline::before {
