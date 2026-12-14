@@ -1,4 +1,8 @@
 import { useEffect, useState } from "react";
+import Loader from "./Loader";
+
+// If the server never answers, stop waiting and show the error + Retry.
+const REQUEST_TIMEOUT_MS = 15000;
 
 // Render prop lets the catalog, favorites and product page share request states.
 export default function CatalogData({ render, items, onLoaded }) {
@@ -7,6 +11,11 @@ export default function CatalogData({ render, items, onLoaded }) {
   useEffect(() => {
     if (items) return;
     const controller = new AbortController();
+    let timedOut = false;
+    const timeoutId = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, REQUEST_TIMEOUT_MS);
     async function load() {
       try {
         const response = await fetch("/api/products.json", {
@@ -20,11 +29,17 @@ export default function CatalogData({ render, items, onLoaded }) {
           onLoaded?.(data);
         }
       } catch {
-        if (!controller.signal.aborted) setResult({ error: true });
+        // Aborted by cleanup -> ignore. Aborted by our timeout -> show error.
+        if (!controller.signal.aborted || timedOut) setResult({ error: true });
+      } finally {
+        clearTimeout(timeoutId);
       }
     }
     load();
-    return () => controller.abort();
+    return () => {
+      clearTimeout(timeoutId);
+      controller.abort();
+    };
   }, [attempt, items, onLoaded]);
   const products = items ?? result.data;
   if (result.error)
@@ -44,9 +59,9 @@ export default function CatalogData({ render, items, onLoaded }) {
     );
   if (!products)
     return (
-      <p className="notice" role="status">
-        Loading products…
-      </p>
+      <div className="notice loader-wrap">
+        <Loader label="Loading products…" />
+      </div>
     );
   if (!products.length)
     return <p className="notice">No products available.</p>;
