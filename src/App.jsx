@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import "./App.css";
 import "./midterm-styles.css";
 import "./checkout-styles.css";
@@ -475,11 +475,15 @@ function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
-  useEffect(() => {
-    window.scrollTo(0, 0);
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [pathname]);
   function handleNavigate(page) {
-    navigate(page === "home" ? "/" : "/" + page);
+    const target = page === "home" ? "/" : "/" + page;
+    if (target === pathname) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+    navigate(target);
   }
   function toggleFavorite(id) {
     setFavorites((ids) => toggleId(ids, id));
@@ -623,6 +627,7 @@ function App() {
                   </>
                 }
               />
+              <Route path="/about" element={<About />} />
               <Route path="/products" element={catalog} />
               <Route
                 path="/products/:id"
