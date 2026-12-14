@@ -587,8 +587,10 @@ function App() {
   );
 
   const actions = { onAddToCart: handleAddToCart, onBuyNow: handleBuyNow };
+  const [catalogItems, setCatalogItems] = useState(null);
+  const catalogProps = { items: catalogItems, onLoaded: setCatalogItems };
   const catalog = (
-    <CatalogData
+    <CatalogData {...catalogProps}
       render={(products) => <Products products={products} {...actions} />}
     />
   );
@@ -632,7 +634,7 @@ function App() {
               <Route
                 path="/products/:id"
                 element={
-                  <CatalogData
+                  <CatalogData {...catalogProps}
                     render={(products) => (
                       <ProductPage products={products} {...actions} />
                     )}
@@ -642,7 +644,7 @@ function App() {
               <Route
                 path="/favorites"
                 element={
-                  <CatalogData
+                  <CatalogData {...catalogProps}
                     render={(products) => (
                       <Favorites products={products} {...actions} />
                     )}
