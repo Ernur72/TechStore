@@ -1,0 +1,124 @@
+.navigation-content {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-width: 0;
+}
+
+.mobile-menu-toggle {
+  display: none;
+}
+
+@media (min-width: 769px) and (max-width: 1050px) {
+  .navigation-content {
+    flex-basis: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .app .navigation-content .main-nav {
+    order: 0;
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .app .header-inner {
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .mobile-menu-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    border: 1px solid #dce2ec;
+    border-radius: 10px;
+    background: transparent;
+    color: #263348;
+    font-size: 24px;
+    cursor: pointer;
+  }
+
+  .navigation-content {
+    display: none;
+    flex: 1 0 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 8px 0 4px;
+  }
+
+  .navigation-content.is-open {
+    display: flex;
+  }
+
+  .app .navigation-content .main-nav {
+    order: 0;
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    overflow: visible;
+  }
+
+  .app .navigation-content .main-nav button {
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    text-align: left;
+  }
+
+  .app .navigation-content .main-nav button:hover {
+    background: #f1f4fa;
+  }
+
+  .app .navigation-content .main-nav .theme-toggle {
+    align-self: flex-start;
+    min-height: 44px;
+  }
+
+  .app .navigation-content .header-actions {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .app .navigation-content .logged-in-area {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .app .navigation-content .user-details {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  .app .navigation-content .header-button {
+    min-height: 44px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .navigation-content {
+    transition: opacity 140ms ease;
+  }
+}
+
+html[data-theme="dark"] .mobile-menu-toggle {
+  border-color: var(--dk-border-strong);
+  background: var(--dk-surface-2);
+  color: var(--dk-text);
+}
+
+@media (max-width: 768px) {
+  html[data-theme="dark"] .app .navigation-content .main-nav button:hover {
+    background: var(--dk-surface-hover);
+  }
+}
