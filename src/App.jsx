@@ -12,7 +12,7 @@ import {
   Link,
   useLocation,
 } from "react-router-dom";
-import { Store, toggleId } from "./store";
+import { Store, toggleId, isValidSession } from "./store";
 import useLocalStorage from "./hooks/useLocalStorage";
 import CatalogData from "./components/CatalogData";
 import ProductCard from "./components/ProductCard";
@@ -28,6 +28,7 @@ import Footer from "./components/Footer";
 
 import Login from "./components/Login";
 import Register from "./components/Register";
+import Profile from "./components/Profile";
 
 const defaultUsers = [
   {
@@ -469,7 +470,12 @@ function App() {
   const [favorites, setFavorites] = useLocalStorage("techstore_favorites", []);
   const [theme, setTheme] = useLocalStorage("techstore_theme_v2", "light");
   const [users, setUsers] = useState(defaultUsers);
-  const [currentUser, setCurrentUser] = useState(null);
+  // Demo session: only { fullName, email } is stored, never the password.
+  const [storedUser, setCurrentUser] = useLocalStorage(
+    "techstore_session",
+    null,
+  );
+  const currentUser = isValidSession(storedUser) ? storedUser : null;
   const navigate = useNavigate();
   const { pathname } = useLocation();
   useEffect(() => {
@@ -683,6 +689,10 @@ function App() {
                     onNavigate={handleNavigate}
                   />
                 }
+              />
+              <Route
+                path="/profile"
+                element={<Profile currentUser={currentUser} />}
               />
               <Route path="*" element={<NotFound />} />
             </Routes>

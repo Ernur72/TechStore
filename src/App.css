@@ -1202,3 +1202,10 @@
     grid-column: auto;
   }
 }
+
+
+.logged-in-area .header-button {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
