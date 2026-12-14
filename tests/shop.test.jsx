@@ -149,7 +149,7 @@ it("persists the discounted total after checkout", async () => {
   expect(clear).toHaveBeenCalledOnce();
 });
 
-it("opens About directly from Products without mounting the home banner", async () => {
+it("navigates between Products, About and Home without reloading the catalog", async () => {
   const user = userEvent.setup();
   const scroll = vi.fn();
   vi.stubGlobal("scrollTo", scroll);
@@ -166,5 +166,13 @@ it("opens About directly from Products without mounting the home banner", async 
   expect(scroll).toHaveBeenLastCalledWith({ top: 0, left: 0, behavior: "instant" });
   const header = within(screen.getByRole("banner"));
   await user.click(header.getByRole("button", { name: "Home" }));
-  expect(await screen.findByText("Explore Products")).toBeInTheDocument();
+  await user.click(await screen.findByText("Explore Products"));
+  expect(screen.queryByText("Discover the future")).not.toBeInTheDocument();
+  expect(screen.queryByText("Explore Products")).not.toBeInTheDocument();
+  expect(screen.getByText("Beats Solo 4")).toBeInTheDocument();
+  await user.click(header.getByRole("button", { name: "About Us" }));
+  await user.click(header.getByRole("button", { name: "Products" }));
+  expect(screen.queryByText("Loading products…")).not.toBeInTheDocument();
+  expect(screen.getByText("Beats Solo 4")).toBeInTheDocument();
+  expect(fetch).toHaveBeenCalledTimes(1);
 });
