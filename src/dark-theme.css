@@ -1,0 +1,943 @@
+/*
+  TechStore — единая тёмная тема.
+
+  Подключается в App.jsx ПОСЛЕ остальных CSS-файлов. Включается атрибутом
+  <html data-theme="dark">, который уже выставляет App.jsx.
+
+  Правила ниже имеют селектор html[data-theme="dark"] .класс — он специфичнее
+  обычных одноклассовых правил светлой темы, поэтому !important не нужен.
+  Светлая тема этим файлом не затрагивается.
+*/
+
+html[data-theme="dark"] {
+  /* Поверхности: фон страницы < секции < карточки < «колодцы» для картинок/полей */
+  --dk-bg: #0d1526;
+  --dk-bg-section: #111b30;
+  --dk-surface: #16223a;
+  --dk-surface-2: #1c2b48;
+  --dk-surface-hover: #243659;
+
+  /* Границы */
+  --dk-border: #2a3a5c;
+  --dk-border-strong: #3c4f78;
+
+  /* Текст */
+  --dk-text: #eaf0fb;
+  --dk-text-2: #bac6dd; /* второстепенный */
+  --dk-text-3: #98a6c3; /* подписи, плейсхолдеры (контраст ≥ 4.5:1 на карточках) */
+
+  /* Акцент бренда (синий) */
+  --dk-accent: #7b9bff; /* акцентный ТЕКСТ и ссылки */
+  --dk-accent-bg: #3f65f0; /* заливка кнопок */
+  --dk-accent-bg-hover: #5576f5;
+  --dk-accent-soft: rgba(123, 155, 255, 0.14);
+  --dk-focus: #8fb0ff;
+
+  /* Статусы */
+  --dk-danger: #ff8f8f;
+  --dk-danger-bg: rgba(255, 99, 99, 0.12);
+  --dk-success: #7fe3a5;
+  --dk-success-bg: rgba(52, 211, 120, 0.13);
+  --dk-info: #a9c0ff;
+  --dk-info-bg: rgba(123, 155, 255, 0.14);
+  --dk-warning: #ffd978;
+
+  --dk-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+
+  color-scheme: dark; /* родные скроллбары, выпадающие списки, date-пикеры */
+}
+
+/* ---------- База ---------- */
+html[data-theme="dark"],
+html[data-theme="dark"] body,
+html[data-theme="dark"] .app {
+  background: var(--dk-bg);
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] ::selection {
+  background: #35508f;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] :is(h1, h2, h3) {
+  color: var(--dk-text);
+}
+
+/*
+  Видимый фокус. Само правило `.app :focus-visible` живёт в finish.css и держит
+  outline через !important, поэтому переопределить его цвет обычным селектором
+  нельзя. Вместо этого finish.css читает переменные --focus-ring / --focus-gap
+  (по умолчанию — прежние светлые значения), а здесь мы задаём их для тёмной темы:
+  светло-синее кольцо и отступ в цвет тёмного фона.
+*/
+html[data-theme="dark"] {
+  --focus-ring: var(--dk-focus);
+  --focus-gap: var(--dk-bg);
+}
+
+html[data-theme="dark"] .skip {
+  background: var(--dk-surface-2);
+  color: var(--dk-text);
+}
+
+/* Секции страниц, у которых в светлой теме свой фон */
+html[data-theme="dark"] .products-section,
+html[data-theme="dark"] .page-section,
+html[data-theme="dark"] .cart-page,
+html[data-theme="dark"] .auth-page,
+html[data-theme="dark"] .checkout-page,
+html[data-theme="dark"] .tracking-page,
+html[data-theme="dark"] .sale-section,
+html[data-theme="dark"] .detail,
+html[data-theme="dark"] .notice {
+  background: transparent;
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .products-section a,
+html[data-theme="dark"] .detail a,
+html[data-theme="dark"] .notice a {
+  color: var(--dk-accent);
+}
+
+html[data-theme="dark"] .detail p,
+html[data-theme="dark"] .notice p {
+  color: var(--dk-text-2);
+}
+
+/* ---------- 1. Header и навигация ---------- */
+html[data-theme="dark"] .site-header {
+  background: rgba(13, 21, 38, 0.92);
+  border-bottom-color: var(--dk-border);
+  backdrop-filter: blur(10px);
+}
+
+html[data-theme="dark"] .brand,
+html[data-theme="dark"] .footer-brand {
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .brand-icon,
+html[data-theme="dark"] .cart-badge {
+  background: var(--dk-accent-bg);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .app .main-nav button:not(.theme-toggle) {
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .app .main-nav button:not(.theme-toggle):hover {
+  color: var(--dk-accent);
+}
+
+html[data-theme="dark"] .user-details strong {
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .user-details span {
+  color: var(--dk-text-3);
+}
+
+/* Переключатель темы */
+html[data-theme="dark"] .app .main-nav .theme-toggle,
+html[data-theme="dark"] .theme-toggle {
+  background: var(--dk-surface-2);
+  color: var(--dk-text);
+  border-color: var(--dk-border-strong);
+}
+
+html[data-theme="dark"] .app .main-nav .theme-toggle:hover,
+html[data-theme="dark"] .theme-toggle:hover {
+  background: var(--dk-surface-hover);
+  border-color: var(--dk-accent);
+}
+
+/* ---------- Кнопки ---------- */
+html[data-theme="dark"] .button-primary {
+  background: var(--dk-accent-bg);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .button-primary:hover {
+  background: var(--dk-accent-bg-hover);
+}
+
+html[data-theme="dark"] .button-outline {
+  background: var(--dk-surface-2);
+  color: var(--dk-text);
+  border-color: var(--dk-border-strong);
+}
+
+html[data-theme="dark"] .button-outline:hover {
+  background: var(--dk-surface-hover);
+  border-color: var(--dk-accent);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .button-buy {
+  background: var(--dk-surface-hover);
+  color: var(--dk-text);
+  border: 1px solid var(--dk-border-strong);
+}
+
+html[data-theme="dark"] .button-buy:hover {
+  background: #2f4573;
+}
+
+html[data-theme="dark"] .app .product-buttons button[aria-pressed="true"] {
+  background: rgba(255, 99, 132, 0.18);
+  color: #ffb3c4;
+  border-color: rgba(255, 99, 132, 0.45);
+}
+
+/* ---------- 2. Hero ---------- */
+html[data-theme="dark"] .hero {
+  background: linear-gradient(125deg, #0f1c3a 0%, #172f68 60%, #2a4ec9 100%);
+  box-shadow: inset 0 -1px 0 var(--dk-border);
+}
+
+html[data-theme="dark"] .hero h1,
+html[data-theme="dark"] .hero .button-light {
+  /* заголовок остаётся светлым на синем градиенте */
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .hero .button-light {
+  color: #16295a;
+  background: #ffffff;
+}
+
+html[data-theme="dark"] .hero .button-light:hover {
+  background: #dfe8ff;
+}
+
+/* ---------- Заголовки секций, второстепенный текст ---------- */
+html[data-theme="dark"] .eyebrow:not(.hero-eyebrow),
+html[data-theme="dark"] .catalog-eyebrow,
+html[data-theme="dark"] .notes-eyebrow,
+html[data-theme="dark"] .checkout-eyebrow,
+html[data-theme="dark"] .product-category,
+html[data-theme="dark"] .product-details-category {
+  color: var(--dk-accent);
+}
+
+html[data-theme="dark"] .section-heading h2,
+html[data-theme="dark"] .catalog-heading h2,
+html[data-theme="dark"] .notes-heading h2,
+html[data-theme="dark"] .sale-heading h2,
+html[data-theme="dark"] .checkout-heading h1 {
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .section-heading > p:last-child,
+html[data-theme="dark"] .catalog-count,
+html[data-theme="dark"] .results-count,
+html[data-theme="dark"] .notes-heading > p:last-child,
+html[data-theme="dark"] .sale-heading p,
+html[data-theme="dark"] .checkout-heading > p:last-child,
+html[data-theme="dark"] .tracking-header p,
+html[data-theme="dark"] .app .catalog-count,
+html[data-theme="dark"] .app .notes-heading > p:last-child {
+  color: var(--dk-text-2);
+}
+
+/* ---------- 3–4. Каталог, карточки, изображения ---------- */
+html[data-theme="dark"] .product-card,
+html[data-theme="dark"] .sale-card {
+  background: var(--dk-surface);
+  border-color: var(--dk-border);
+  box-shadow: var(--dk-shadow);
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .product-card:hover,
+html[data-theme="dark"] .sale-card:hover {
+  border-color: var(--dk-border-strong);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.5);
+}
+
+/*
+  Фото товаров — с белым/светлым фоном. На тёмной подложке они выглядели бы
+  как светлые «наклейки», поэтому подложка — мягкий холодно-серый «колодец»,
+  скруглённый и чуть светлее карточки.
+*/
+html[data-theme="dark"] .product-image-wrap,
+html[data-theme="dark"] .sale-image-box,
+html[data-theme="dark"] .cart-item > img,
+html[data-theme="dark"] .modal-product-image,
+html[data-theme="dark"] .product-details-image-wrap {
+  background: #dfe5f2;
+}
+
+html[data-theme="dark"] .product-card h3,
+html[data-theme="dark"] .sale-info h3,
+html[data-theme="dark"] .product-card .price,
+html[data-theme="dark"] .product-card .product-price,
+html[data-theme="dark"] .product-price {
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .product-card p,
+html[data-theme="dark"] .product-description,
+html[data-theme="dark"] .app .product-card .product-description {
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .product-card > button,
+html[data-theme="dark"] .product-card .details-button {
+  background: transparent;
+  color: var(--dk-text);
+  border-color: var(--dk-border-strong);
+}
+
+html[data-theme="dark"] .product-card > button:hover,
+html[data-theme="dark"] .product-card .details-button:hover {
+  background: var(--dk-surface-hover);
+  border-color: var(--dk-accent);
+}
+
+html[data-theme="dark"] .product-card .product-buttons button:first-child {
+  background: var(--dk-accent-bg);
+}
+
+html[data-theme="dark"] .product-card .product-buttons button:first-child:hover {
+  background: var(--dk-accent-bg-hover);
+}
+
+html[data-theme="dark"] .product-card .product-buttons button:nth-child(2) {
+  background: var(--dk-surface-hover);
+  border-color: var(--dk-border-strong);
+}
+
+html[data-theme="dark"] .product-card .product-buttons button:nth-child(2):hover {
+  background: #2f4573;
+}
+
+/* Распродажа */
+html[data-theme="dark"] .sale-sort select {
+  background: var(--dk-surface-2);
+  color: var(--dk-text);
+  border-color: var(--dk-border-strong);
+}
+
+html[data-theme="dark"] .old-price,
+html[data-theme="dark"] .app .old-price {
+  color: var(--dk-text-3);
+}
+
+html[data-theme="dark"] .new-price {
+  color: #ff8f8f;
+}
+
+html[data-theme="dark"] .timer-box {
+  background: rgba(255, 99, 99, 0.1);
+}
+
+html[data-theme="dark"] .timer-box p {
+  color: #ffb4b4;
+}
+
+html[data-theme="dark"] .timer,
+html[data-theme="dark"] .expired {
+  color: var(--dk-danger);
+}
+
+html[data-theme="dark"] .no-products,
+html[data-theme="dark"] .empty-state {
+  background: var(--dk-surface);
+  border-color: var(--dk-border-strong);
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .no-products h3,
+html[data-theme="dark"] .empty-state h2,
+html[data-theme="dark"] .empty-state h3 {
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .empty-state p {
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .no-products button {
+  background: var(--dk-accent-bg);
+  color: #ffffff;
+}
+
+/* ---------- 5. Поля ввода, фильтры, сортировка ---------- */
+html[data-theme="dark"] .search-input,
+html[data-theme="dark"] .filter-select,
+html[data-theme="dark"] .catalog-controls input,
+html[data-theme="dark"] .catalog-controls select,
+html[data-theme="dark"] .notes-form input,
+html[data-theme="dark"] .notes-form textarea,
+html[data-theme="dark"] .auth-form input:not([type="checkbox"]),
+html[data-theme="dark"] .checkout-field input,
+html[data-theme="dark"] .checkout-field textarea,
+html[data-theme="dark"] .tracking-search input,
+html[data-theme="dark"] .price-tools input,
+html[data-theme="dark"] .promo-field input {
+  background: var(--dk-surface-2);
+  color: var(--dk-text);
+  border-color: var(--dk-border-strong);
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: var(--dk-text-3);
+  opacity: 1;
+}
+
+html[data-theme="dark"] .search-input:hover,
+html[data-theme="dark"] .filter-select:hover,
+html[data-theme="dark"] .catalog-controls input:hover,
+html[data-theme="dark"] .catalog-controls select:hover {
+  border-color: #51679a;
+}
+
+html[data-theme="dark"] .search-input:focus,
+html[data-theme="dark"] .filter-select:focus,
+html[data-theme="dark"] .catalog-controls input:focus,
+html[data-theme="dark"] .catalog-controls select:focus,
+html[data-theme="dark"] .notes-form input:focus,
+html[data-theme="dark"] .notes-form textarea:focus,
+html[data-theme="dark"] .auth-form input:focus,
+html[data-theme="dark"] .checkout-field input:focus,
+html[data-theme="dark"] .checkout-field textarea:focus,
+html[data-theme="dark"] .tracking-search input:focus,
+html[data-theme="dark"] .price-tools input:focus,
+html[data-theme="dark"] .promo-field input:focus {
+  border-color: var(--dk-focus);
+  box-shadow: 0 0 0 3px rgba(143, 176, 255, 0.25);
+}
+
+html[data-theme="dark"] select option {
+  background: var(--dk-surface);
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] input:disabled,
+html[data-theme="dark"] select:disabled,
+html[data-theme="dark"] textarea:disabled {
+  background: var(--dk-bg-section);
+  color: var(--dk-text-3);
+}
+
+html[data-theme="dark"] .price-tools label,
+html[data-theme="dark"] .promo-field {
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .price-tools button {
+  color: #ffffff;
+  background: #2a4180;
+}
+
+/* ---------- 6. About и Contact ---------- */
+html[data-theme="dark"] .about-section {
+  background: var(--dk-bg-section);
+}
+
+html[data-theme="dark"] .about-card {
+  background: var(--dk-surface);
+  border-color: var(--dk-border);
+}
+
+html[data-theme="dark"] .about-card h3 {
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .about-card p,
+html[data-theme="dark"] .contact-panel p,
+html[data-theme="dark"] .app #contact p {
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .about-icon {
+  background: var(--dk-accent-soft);
+  color: var(--dk-accent);
+}
+
+html[data-theme="dark"] .contact-panel {
+  background: var(--dk-surface);
+  border: 1px solid var(--dk-border);
+}
+
+html[data-theme="dark"] .contact-details strong {
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .contact-details a {
+  color: var(--dk-accent);
+}
+
+/* ---------- Заметки (Notes) ---------- */
+html[data-theme="dark"] .notes-section {
+  background: var(--dk-bg-section);
+  border-color: var(--dk-border);
+  box-shadow: none;
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .note-card {
+  background: var(--dk-surface);
+  border-color: var(--dk-border);
+}
+
+html[data-theme="dark"] .note-card h3 {
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .note-card > p {
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .note-card time {
+  color: var(--dk-text-3);
+}
+
+html[data-theme="dark"] .notes-empty,
+html[data-theme="dark"] .app .notes-empty {
+  background: var(--dk-surface);
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .notes-submit {
+  background: var(--dk-accent-bg);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .notes-submit:hover {
+  background: var(--dk-accent-bg-hover);
+}
+
+html[data-theme="dark"] .note-delete {
+  background: var(--dk-danger-bg);
+  border-color: rgba(255, 143, 143, 0.4);
+  color: var(--dk-danger);
+}
+
+html[data-theme="dark"] .note-delete:hover {
+  background: rgba(255, 99, 99, 0.2);
+}
+
+/* ---------- 7. Корзина и итог ---------- */
+html[data-theme="dark"] .cart-item,
+html[data-theme="dark"] .cart-summary {
+  background: var(--dk-surface);
+  border-color: var(--dk-border);
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .cart-summary h2,
+html[data-theme="dark"] .cart-item h3 {
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .cart-item-info p,
+html[data-theme="dark"] .summary-row,
+html[data-theme="dark"] .cart-account-note,
+html[data-theme="dark"] .demo-note {
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .summary-total {
+  color: var(--dk-text);
+  border-top-color: var(--dk-border-strong);
+}
+
+html[data-theme="dark"] .quantity-controls {
+  border-color: var(--dk-border-strong);
+}
+
+html[data-theme="dark"] .quantity-controls button {
+  background: var(--dk-surface-2);
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .quantity-controls button:hover:not(:disabled) {
+  background: var(--dk-surface-hover);
+}
+
+html[data-theme="dark"] .quantity-controls span {
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .remove-button {
+  color: var(--dk-danger);
+}
+
+html[data-theme="dark"] .remove-button:hover {
+  color: #ffb4b4;
+}
+
+html[data-theme="dark"] .empty-cart-icon {
+  background: var(--dk-accent-soft);
+}
+
+/* ---------- Оформление заказа (checkout) ---------- */
+html[data-theme="dark"] .checkout-eyebrow,
+html[data-theme="dark"] .checkout-panel-heading > span,
+html[data-theme="dark"] .checkout-cart-product p,
+html[data-theme="dark"] .checkout-empty-cart,
+html[data-theme="dark"] .checkout-help-panel > p,
+html[data-theme="dark"] .checkout-summary-line,
+html[data-theme="dark"] .checkout-order-customer p {
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .checkout-eyebrow {
+  color: var(--dk-accent);
+}
+
+html[data-theme="dark"] .checkout-panel {
+  background: var(--dk-surface);
+  border-color: var(--dk-border);
+  box-shadow: var(--dk-shadow);
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .checkout-panel h2,
+html[data-theme="dark"] .checkout-panel h3,
+html[data-theme="dark"] .checkout-summary-line strong,
+html[data-theme="dark"] .checkout-summary-total,
+html[data-theme="dark"] .checkout-order-customer strong,
+html[data-theme="dark"] .checkout-field label,
+html[data-theme="dark"] .checkout-payment-option {
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .checkout-cart-item,
+html[data-theme="dark"] .checkout-summary-line,
+html[data-theme="dark"] .checkout-order-product {
+  border-color: var(--dk-border);
+}
+
+html[data-theme="dark"] .checkout-order-total {
+  border-top-color: var(--dk-border-strong);
+}
+
+html[data-theme="dark"] .checkout-quantity {
+  border-color: var(--dk-border-strong);
+}
+
+html[data-theme="dark"] .checkout-quantity button {
+  background: var(--dk-surface-2);
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .checkout-remove-button,
+html[data-theme="dark"] .checkout-text-button {
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .checkout-remove-button:hover,
+html[data-theme="dark"] .checkout-text-button:hover {
+  color: var(--dk-danger);
+}
+
+html[data-theme="dark"] .checkout-primary-button {
+  background: var(--dk-accent-bg);
+  border-color: var(--dk-accent-bg);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .checkout-primary-button:hover:not(:disabled) {
+  background: var(--dk-accent-bg-hover);
+  border-color: var(--dk-accent-bg-hover);
+}
+
+html[data-theme="dark"] .checkout-secondary-button {
+  background: var(--dk-surface-2);
+  border-color: var(--dk-border-strong);
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .checkout-secondary-button:hover:not(:disabled) {
+  background: var(--dk-surface-hover);
+  border-color: var(--dk-accent);
+}
+
+html[data-theme="dark"] .checkout-payment-option {
+  border-color: var(--dk-border-strong);
+}
+
+html[data-theme="dark"] .checkout-card-fields {
+  background: var(--dk-bg-section);
+  border-color: var(--dk-border);
+}
+
+html[data-theme="dark"] .checkout-error {
+  color: var(--dk-danger);
+}
+
+html[data-theme="dark"] .checkout-success {
+  background: var(--dk-success-bg);
+  border-color: rgba(127, 227, 165, 0.4);
+  color: var(--dk-success);
+}
+
+html[data-theme="dark"] .app .checkout-success a {
+  color: #b9d2ff;
+}
+
+html[data-theme="dark"] .checkout-order-result {
+  border-color: rgba(123, 155, 255, 0.45);
+}
+
+/* ---------- 8. Login и Register ---------- */
+html[data-theme="dark"] .auth-card {
+  background: var(--dk-surface);
+  border-color: var(--dk-border);
+  box-shadow: var(--dk-shadow);
+}
+
+html[data-theme="dark"] .auth-card h1,
+html[data-theme="dark"] .auth-card h2 {
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .auth-description,
+html[data-theme="dark"] .auth-switch,
+html[data-theme="dark"] .auth-success p {
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .auth-form > label:not(.terms-label),
+html[data-theme="dark"] .auth-card label {
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .terms-label {
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .auth-switch button {
+  color: var(--dk-accent);
+}
+
+html[data-theme="dark"] .error-message {
+  background: var(--dk-danger-bg);
+  color: var(--dk-danger);
+}
+
+html[data-theme="dark"] .success-message,
+html[data-theme="dark"] .auth-success h2 {
+  background: var(--dk-success-bg);
+  color: var(--dk-success);
+}
+
+html[data-theme="dark"] .auth-success h2 {
+  background: transparent;
+}
+
+html[data-theme="dark"] .info-message {
+  background: var(--dk-info-bg);
+  color: var(--dk-info);
+}
+
+html[data-theme="dark"] .demo-credentials {
+  background: var(--dk-bg-section);
+  border: 1px solid var(--dk-border);
+}
+
+html[data-theme="dark"] .demo-credentials p {
+  color: var(--dk-text-2);
+}
+
+/* ---------- 9. Модальные окна ---------- */
+html[data-theme="dark"] .modal-backdrop,
+html[data-theme="dark"] .product-details-overlay {
+  background: rgba(3, 8, 20, 0.78);
+}
+
+html[data-theme="dark"] .product-modal,
+html[data-theme="dark"] .product-details-modal {
+  background: var(--dk-surface);
+  color: var(--dk-text);
+  border: 1px solid var(--dk-border-strong);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.65);
+}
+
+html[data-theme="dark"] .product-details-modal h2,
+html[data-theme="dark"] .product-details-modal h3,
+html[data-theme="dark"] .product-details-info h2,
+html[data-theme="dark"] .modal-product-info h2,
+html[data-theme="dark"] .modal-product-info .product-price {
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .product-details-modal p,
+html[data-theme="dark"] .modal-product-info p {
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .product-details-price {
+  color: var(--dk-accent);
+}
+
+html[data-theme="dark"] .product-details-extra {
+  background: var(--dk-surface-2);
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .modal-close,
+html[data-theme="dark"] .product-details-close {
+  background: var(--dk-surface-hover);
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .modal-close:hover,
+html[data-theme="dark"] .product-details-close:hover {
+  background: #33497a;
+}
+
+html[data-theme="dark"] .product-details-close-action {
+  background: var(--dk-accent-bg);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .product-details-close-action:hover {
+  background: var(--dk-accent-bg-hover);
+}
+
+/* ---------- Отслеживание заказа ---------- */
+html[data-theme="dark"] .tracking-search button,
+html[data-theme="dark"] .update-status-btn {
+  background: var(--dk-accent-bg);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .tracking-search button:hover,
+html[data-theme="dark"] .update-status-btn:hover:not(:disabled) {
+  background: var(--dk-accent-bg-hover);
+}
+
+html[data-theme="dark"] .update-status-btn:disabled {
+  background: #1f7a47;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .order-card {
+  background: var(--dk-surface);
+  border-color: var(--dk-border);
+  box-shadow: var(--dk-shadow);
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .order-label,
+html[data-theme="dark"] .order-details span,
+html[data-theme="dark"] .history-item small {
+  color: var(--dk-text-3);
+}
+
+html[data-theme="dark"] .order-details {
+  border-color: var(--dk-border);
+}
+
+html[data-theme="dark"] .order-status.processing {
+  background: #4a3a12;
+  color: #ffd978;
+}
+
+html[data-theme="dark"] .order-status.shipped {
+  background: #1e3a6e;
+  color: #b9d2ff;
+}
+
+html[data-theme="dark"] .order-status.delivered {
+  background: #14452b;
+  color: #9df0bd;
+}
+
+html[data-theme="dark"] .order-timeline::before {
+  background: var(--dk-border-strong);
+}
+
+html[data-theme="dark"] .timeline-step {
+  color: var(--dk-text-3);
+}
+
+html[data-theme="dark"] .timeline-step.completed,
+html[data-theme="dark"] .timeline-step.current {
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .timeline-circle {
+  background: var(--dk-surface-hover);
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .timeline-step.completed .timeline-circle,
+html[data-theme="dark"] .app .tracking-page .timeline-step.completed .timeline-circle {
+  background: #1f8a4f;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .timeline-step.current .timeline-circle {
+  background: var(--dk-accent-bg);
+  color: #ffffff;
+  box-shadow: 0 0 0 5px rgba(123, 155, 255, 0.25);
+}
+
+html[data-theme="dark"] .history-list {
+  border-left-color: var(--dk-border-strong);
+}
+
+html[data-theme="dark"] .history-dot {
+  background: var(--dk-accent);
+}
+
+html[data-theme="dark"] .history-item p {
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .no-orders {
+  background: var(--dk-surface);
+}
+
+html[data-theme="dark"] .no-orders p {
+  color: var(--dk-text-2);
+}
+
+/* ---------- 10. Подвал ---------- */
+html[data-theme="dark"] .site-footer {
+  background: #0a1120;
+  color: var(--dk-text-2);
+  border-top: 1px solid var(--dk-border);
+}
+
+html[data-theme="dark"] .footer-inner p {
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .footer-links button {
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .footer-links button:hover {
+  color: var(--dk-accent);
+}
+
+html[data-theme="dark"] .copyright {
+  border-top-color: var(--dk-border);
+}
+
+/*
+  Страница Profile: у неё свои переменные --pf-* (см. profile.css).
+  Здесь только согласуем их с общей палитрой, логика не затрагивается.
+*/
+html[data-theme="dark"] .profile-page {
+  --pf-bg: var(--dk-surface);
+  --pf-bg-soft: var(--dk-surface-2);
+  --pf-text: var(--dk-text);
+  --pf-muted: var(--dk-text-2);
+  --pf-border: var(--dk-border);
+  --pf-accent: var(--dk-accent);
+}
+
+html[data-theme="dark"] .profile-avatar {
+  color: var(--dk-bg);
+}

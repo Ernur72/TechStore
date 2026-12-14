@@ -38,9 +38,9 @@ button:disabled {
   cursor: not-allowed;
 }
 .app :focus-visible {
-  outline: 3px solid #1654dc !important;
+  outline: 3px solid var(--focus-ring, #1654dc) !important;
   outline-offset: 3px;
-  box-shadow: 0 0 0 3px white;
+  box-shadow: 0 0 0 3px var(--focus-gap, white);
 }
 .skip {
   position: fixed;
@@ -75,31 +75,6 @@ section {
 .app .user-details,
 .app .order-card {
   overflow-wrap: anywhere;
-}
-html[data-theme="dark"]
-  .app
-  :is(
-    .brand,
-    .main-nav button:not(.theme-toggle),
-    .user-details strong,
-    .user-details span,
-    .detail > div,
-    .detail > div a,
-    .notice a,
-    .footer-links button,
-    .footer-brand
-  ) {
-  color: #eff4ff;
-}
-html[data-theme="dark"]
-  .app
-  :is(.checkout-page, .tracking-page, .sale-section, .auth-page) {
-  background: #f3f6fc;
-  color: #172441;
-  border-radius: 16px;
-}
-html[data-theme="dark"] .app .products-section a {
-  color: #a8c6ff;
 }
 @media (max-width: 1150px) {
   .app .header-inner {
@@ -168,18 +143,6 @@ html[data-theme="dark"] .app .products-section a {
 .app .product-card .product-buttons {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-html[data-theme="dark"] .app .notes-empty {
-  color: #c3d4ed;
-}
-html[data-theme="dark"]
-  .app
-  :is(
-    .auth-card label,
-    .about-section .section-heading h2,
-    .catalog-heading h2
-  ) {
-  color: #f2f6ff;
-}
 .app .checkout-success a {
   display: inline-block;
   padding: 6px;
@@ -219,4 +182,3 @@ html[data-theme="dark"]
   color: #152440;
   background: white;
 }
-html[data-theme="dark"] .price-tools button { color: #fff; background: #243660; }
