@@ -1,0 +1,101 @@
+/* ---------- 404 page (light theme) ---------- */
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: calc(100% - 32px);
+  max-width: 640px;
+  min-height: 45vh;
+  margin: 48px auto;
+  padding: 40px clamp(16px, 5vw, 48px);
+  border: 1px solid #e8ebf1;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 8px 26px rgba(23, 32, 51, 0.08);
+  text-align: center;
+}
+
+.not-found-code {
+  margin: 0;
+  color: #315bea;
+  font-size: clamp(72px, 22vw, 128px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.not-found h1 {
+  margin: 12px 0 0;
+  font-size: clamp(24px, 6vw, 32px);
+}
+
+.not-found-text {
+  margin: 14px 0 0;
+  max-width: 46ch;
+  color: #47566d;
+  line-height: 1.6;
+}
+
+/* A long wrong URL must not break the layout on small screens */
+.not-found-text code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: #eff2f8;
+  overflow-wrap: anywhere;
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.not-found .button {
+  text-decoration: none;
+}
+
+/* ---------- Dark theme ---------- */
+html[data-theme="dark"] .not-found {
+  border-color: var(--dk-border);
+  background: var(--dk-surface);
+  box-shadow: var(--dk-shadow);
+}
+
+html[data-theme="dark"] .not-found-code {
+  color: var(--dk-accent);
+}
+
+html[data-theme="dark"] .not-found-text {
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .not-found-text code {
+  background: var(--dk-surface-2);
+  color: var(--dk-text);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 480px) {
+  .not-found {
+    margin: 24px auto;
+    border-radius: 16px;
+  }
+
+  .not-found-actions {
+    flex-direction: column;
+    align-self: stretch;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .not-found .button {
+    transition: none;
+  }
+
+  .not-found .button:hover {
+    transform: none;
+  }
+}

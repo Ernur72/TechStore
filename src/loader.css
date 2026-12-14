@@ -1,0 +1,53 @@
+/* ---------- Loading indicator (light theme) ---------- */
+.loader {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #47566d;
+  font-weight: 600;
+}
+
+.loader-spinner {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 3px solid #dce2ec;
+  border-top-color: #315bea;
+  border-radius: 50%;
+  animation: loader-spin 0.8s linear infinite;
+}
+
+@keyframes loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Centered block used while a whole page section is loading.
+   It reuses .notice sizing, so the footer does not jump around. */
+.loader-wrap {
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- Dark theme ---------- */
+html[data-theme="dark"] .loader {
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .loader-spinner {
+  border-color: var(--dk-border-strong);
+  border-top-color: var(--dk-accent);
+}
+
+/* ---------- Reduced motion: no spinning, a static ring instead ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .loader-spinner {
+    animation: none;
+    border-right-color: #315bea;
+  }
+
+  html[data-theme="dark"] .loader-spinner {
+    border-right-color: var(--dk-accent);
+  }
+}

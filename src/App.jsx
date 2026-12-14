@@ -26,6 +26,8 @@ import Hero from "./components/Hero";
 import Products from "./components/Products";
 import About from "./components/About";
 import Footer from "./components/Footer";
+import NotFound from "./components/NotFound";
+import Loader from "./components/Loader";
 
 import Login from "./components/Login";
 import Register from "./components/Register";
@@ -416,14 +418,7 @@ function ProductPage({ products, onAddToCart, onBuyNow }) {
     </section>
   );
 }
-function NotFound() {
-  return (
-    <section className="notice">
-      <h1>404 · Page not found</h1>
-      <Link to="/">Back home</Link>
-    </section>
-  );
-}
+
 
 function Favorites({ products, ...actions }) {
   const { favorites, clearFavorites } = useContext(Store);
@@ -623,7 +618,13 @@ function App() {
           onLogout={handleLogout}
         />
         <main id="main" tabIndex={-1}>
-          <Suspense fallback={<p role="status">Loading…</p>}>
+          <Suspense
+            fallback={
+              <div className="notice loader-wrap">
+                <Loader label="Loading…" />
+              </div>
+            }
+          >
             <Routes>
               <Route
                 path="/"
