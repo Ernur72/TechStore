@@ -17,6 +17,7 @@ import useLocalStorage from "./hooks/useLocalStorage";
 import CatalogData from "./components/CatalogData";
 import ProductCard from "./components/ProductCard";
 import "./finish.css";
+import "./dark-theme.css";
 const Cart = lazy(() => import("./components/Cart"));
 const OrderTracking = lazy(() => import("./components/OrderTracking"));
 
