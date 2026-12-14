@@ -52,7 +52,6 @@ function Notes() {
   return (
     <section className="notes-section" id="midterm-notes">
       <div className="notes-heading">
-        <p className="notes-eyebrow">MIDTERM · TASK 1</p>
         <h2>Мои заметки</h2>
         <p>Добавляй заметки — они автоматически сохраняются в браузере.</p>
       </div>
