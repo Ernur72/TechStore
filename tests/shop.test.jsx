@@ -1,5 +1,6 @@
+import App from "../src/App";
 import { it, expect, afterEach, vi } from "vitest";
-import { render, screen, cleanup } from "@testing-library/react";
+import { render, screen, cleanup, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import "@testing-library/jest-dom/vitest";
 import { MemoryRouter } from "react-router-dom";
@@ -146,4 +147,24 @@ it("persists the discounted total after checkout", async () => {
   await user.click(screen.getByText("Place Order"));
   expect(JSON.parse(localStorage.getItem("techstore_orders"))[0].total).toBe(18000);
   expect(clear).toHaveBeenCalledOnce();
+});
+
+it("opens About directly from Products without mounting the home banner", async () => {
+  const user = userEvent.setup();
+  const scroll = vi.fn();
+  vi.stubGlobal("scrollTo", scroll);
+  vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, json: async () => items })));
+  render(
+    <MemoryRouter initialEntries={["/products"]}>
+      <App />
+    </MemoryRouter>,
+  );
+  await screen.findByText("Beats Solo 4");
+  await user.click(screen.getByRole("button", { name: "About Us" }));
+  expect(screen.getByText("Technology for Everyday Life")).toBeInTheDocument();
+  expect(screen.queryByText("Explore Products")).not.toBeInTheDocument();
+  expect(scroll).toHaveBeenLastCalledWith({ top: 0, left: 0, behavior: "instant" });
+  const header = within(screen.getByRole("banner"));
+  await user.click(header.getByRole("button", { name: "Home" }));
+  expect(await screen.findByText("Explore Products")).toBeInTheDocument();
 });
