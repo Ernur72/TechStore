@@ -4,16 +4,6 @@ import ThemeToggle from "./ThemeToggle";
 
 function Header({ currentUser, onNavigate, onLogout }) {
   const { cartCount, favorites } = useContext(Store);
-  function goToSection(sectionId) {
-    onNavigate("home");
-
-    window.setTimeout(() => {
-      document.getElementById(sectionId)?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }, 80);
-  }
 
   return (
     <header className="site-header">
@@ -28,7 +18,7 @@ function Header({ currentUser, onNavigate, onLogout }) {
 
           <button onClick={() => onNavigate("products")}>Products</button>
 
-          <button onClick={() => goToSection("about")}>About Us</button>
+          <button onClick={() => onNavigate("about")}>About Us</button>
 
           <button onClick={() => onNavigate("cart")}>
             Cart <span className="cart-badge">{cartCount}</span>
