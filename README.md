@@ -9,9 +9,9 @@
 | Участник | Требования и работа в проекте |
 | --- | --- |
 | Ернур Аскербай ([Ernur72](https://github.com/Ernur72)) | F1–F3 — каталог, фильтры, корзина и таймеры. F4–F6 — общее состояние, маршруты, оформление заказа и промокод. F7–F10 — учебный API, useLocalStorage, оптимизация каталога и render props. Тесты магазина и публикация на Vercel. |
-| Дәулетбек Ботакөз ([User-2123](https://github.com/User-2123)) | F1, F3–F5 — профиль, мобильное меню, тёмная тема и страница 404. F6–F8 — привязка заказа к аккаунту, сохранение сеанса и отображение загрузки. F9 — выборка заказов в профиле через useMemo. F11–F12 — адаптивная навигация и управление с клавиатуры. Тесты профиля, меню, загрузки и страницы 404. |
+| Дәулетбек Ботакөз ([User-2123](https://github.com/User-2123)) | F1, F3–F5 — профиль, мобильное меню, тёмная тема и страница 404. F6–F8 — привязка заказа к аккаунту, сохранение сеанса и отображение загрузки. F9 — выборка заказов в профиле через useMemo. F11–F12 — адаптивная навигация и управление с клавиатуры. Поиск и фильтрация заказов, тесты API, отслеживания, профиля, меню, загрузки и страницы 404. |
 
-Работа Ернура отражена в [PR #1](https://github.com/Ernur72/TechStore/pull/1), [#2](https://github.com/Ernur72/TechStore/pull/2) и [#3](https://github.com/Ernur72/TechStore/pull/3). Работа Ботакөз отражена в [PR #4](https://github.com/Ernur72/TechStore/pull/4), [#5](https://github.com/Ernur72/TechStore/pull/5), [#6](https://github.com/Ernur72/TechStore/pull/6) и [#7](https://github.com/Ernur72/TechStore/pull/7).
+Работа Ернура отражена в [PR #1](https://github.com/Ernur72/TechStore/pull/1), [#2](https://github.com/Ernur72/TechStore/pull/2) и [#3](https://github.com/Ernur72/TechStore/pull/3). Работа Ботакөз отражена в [PR #4](https://github.com/Ernur72/TechStore/pull/4), [#5](https://github.com/Ernur72/TechStore/pull/5), [#6](https://github.com/Ernur72/TechStore/pull/6), [#7](https://github.com/Ernur72/TechStore/pull/7) и [#8](https://github.com/Ernur72/TechStore/pull/8).
 
 ## Запуск на Windows
 
@@ -42,7 +42,7 @@ npm start
 | /products/:id | Отдельная страница товара, например /products/1 |
 | /favorites | Избранное |
 | /cart | Корзина и оформление заказа |
-| /tracking | Все заказы или поиск через /tracking?id=TS-1001 |
+| /tracking | Поиск по номеру или названию товара, фильтр по статусу и история доставки. Пример — /tracking?id=TS-1001 |
 | /profile | Профиль и заказы текущего пользователя. Без входа открывается Login. |
 | /login и /register | Учебный вход и регистрация |
 | * | Страница 404 |
@@ -60,7 +60,7 @@ npm start
 
 ## Команды проверки
 
-- `npm test` — 46 тестов в четырёх файлах. Они проверяют магазин, профиль и принадлежность заказов, мобильную навигацию, страницу 404 и индикаторы загрузки.
+- `npm test` — 58 тестов в шести файлах. Магазин — 15, профиль — 18, API — 4, отслеживание заказов — 8, мобильное меню — 6, страница 404 и индикаторы загрузки — 7.
 - `npm run lint` — ESLint.
 - `npm run build` — сборка в dist. Далее `npm run preview` открывает собранный проект.
 
